@@ -1,0 +1,28 @@
+<div class="max-w-md mx-auto mt-6 p-6 bg-white shadow-md rounded">
+  <h2 class="text-xl font-bold mb-4">{{ isEdit ? 'Edit Product' : 'Add Product' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+    <div>
+      <label class="block font-semibold mb-1">Name</label>
+      <input formControlName="name" class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <div *ngIf="form.controls['name'].invalid && form.controls['name'].touched" class="text-red-500 text-sm mt-1">Required</div>
+    </div>
+
+    <div>
+      <label class="block font-semibold mb-1">Price</label>
+      <input formControlName="price" type="number" class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <div *ngIf="form.controls['price'].invalid && form.controls['price'].touched" class="text-red-500 text-sm mt-1">Required</div>
+    </div>
+
+    <div>
+      <label class="block font-semibold mb-1">Description</label>
+      <textarea formControlName="description" class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+      <div *ngIf="form.controls['description'].invalid && form.controls['description'].touched" class="text-red-500 text-sm mt-1">Required</div>
+    </div>
+
+    <div class="flex gap-4">
+      <button type="submit" [disabled]="form.invalid" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">{{ isEdit ? 'Update' : 'Add' }}</button>
+      <button type="button" (click)="router.navigate(['/'])" class="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded">Cancel</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,28 @@
+<div class="flex justify-between items-center mb-4">
+  <h2 class="text-2xl font-bold mb-4">Product List</h2>
+  <button (click)="goAdd()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded">+ Add Product</button>
+</div>
+
+<table class="min-w-full border border-gray-200 rounded">
+  <thead class="bg-gray-100">
+  <tr>
+    <th class="px-4 py-2 border">ID</th>
+    <th class="px-4 py-2 border">Name</th>
+    <th class="px-4 py-2 border">Price</th>
+    <th class="px-4 py-2 border">Description</th>
+    <th class="px-4 py-2 border">Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let product of products()" class="hover:bg-gray-50">
+    <td class="px-4 py-2 border">{{ product.id }}</td>
+    <td class="px-4 py-2 border">{{ product.name }}</td>
+    <td class="px-4 py-2 border">{{ product.price }}</td>
+    <td class="px-4 py-2 border">{{ product.description }}</td>
+    <td class="px-4 py-2 border flex gap-2">
+      <button (click)="edit(product.id!)" class="bg-yellow-400 hover:bg-yellow-500 px-2 py-1 rounded">Edit</button>
+      <button (click)="delete(product.id!)" class="bg-red-500 hover:bg-red-600 px-2 py-1 rounded text-white">Delete</button>
+    </td>
+  </tr>
+  </tbody>
+</table>
